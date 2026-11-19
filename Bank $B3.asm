@@ -2708,6 +2708,10 @@ $B3:9C8F 60          RTS
 
 ;;; $9C90: Update Botwoon body projectile positions ;;;
 {
+; This is the only (used) routine that sets enemy projectile $7E:F380 to 2
+; When set to 2, interaction with Samus projectiles is disabled,
+; which has the same effect as bit 8000h of enemy projectile $1BD7,
+; so I'm not sure why they didn't just do that
 $B3:9C90 AE 54 0E    LDX $0E54  [$7E:0E54]
 $B3:9C93 BD AA 0F    LDA $0FAA,x[$7E:0FAA]  ;\
 $B3:9C96 38          SEC                    ;|

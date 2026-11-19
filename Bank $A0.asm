@@ -4473,11 +4473,11 @@ $A0:A3AC DC 84 17    JML [$1784][$A2:8037]
 {
 ;; Parameter:
 ;;     A: Death animation. Range 0..4
-;;         0: Small explosion. Used by grapple killed, power bomb killed, refill candy, fire pillar, boulder, creepy crawlies, skree, Norfair fireball, fireflea, waver, rinka, polyp, fly, owtch, puyo, boyon, zebetite, bang
+;;         0: Small explosion. Used by grapple killed, power bomb killed, Kraid fingernail, boyon, gamet, geega, fireflea, viola, multiviola, beetom, puyo, rinka, skree, mini-Crocomire, waver, gripper, flies, creepy crawlies
 ;;         1: Killed by Samus contact. Also used by bang
-;;         2: Normal explosion. Used by super missile killed default, atomic / robot / ghost, bull / floater / oum / yard / fish, fune, sidehopper, desgeega, mochtroid, slug, sciser, metaree, chute, rio, squeept, rio, cacatac
+;;         2: Normal explosion. Used by super missile killed default, atomic, skultera, coven, geruta, holtz, choot, sciser, rio, metaree, mochtroid, zero, bull, powamp, cacatac, sidehopper, desgeega, squeept, yard
 ;;         3: Fake Kraid explosion
-;;         4: Big explosion. Used by space pirates, Shaktool, ki-hunter, dragon, kago, yapping maw, evir, metroid, super-sidehopper/desgeega, tatori
+;;         4: Big explosion. Used by space pirates, Shaktool, ki-hunter, dragon, alcoon, kago, yapping maw, evir, metroid, super-sidehopper/desgeega, magdollite
 ;;     X: Enemy index
 
 ; Callers aren't making an effort to provide the enemy index in X
@@ -6685,7 +6685,7 @@ $A0:B133             dw 0E84, 0EA4, 0EA6, 0EC6, 0EC8, 0EE8, 0F28, 0F48
 
 ; "8-bit" table range = 0..FFh, positive values only (i.e. the first two quadrants only)
 ; "16-bit" table range = -7FFFh..7FFFh
-; "16-bit sign-extended" table range = -100h..100h
+; "8-bit sign-extended" table range = -100h..100h
 
 ; 8-bit sine
 $A0:B143             db 00, 06, 0C, 12, 19, 1F, 25, 2B, 31, 38, 3E, 44, 4A, 50, 56, 5C, 61, 67, 6D, 73, 78, 7E, 83, 88, 8E, 93, 98, 9D, A2, A7, AB, B0, B5, B9, BD, C1, C5, C9, CD, D1, D4, D8, DB, DE, E1, E4, E7, EA, EC, EE, F1, F3, F4, F6, F8, F9, FB, FC, FD, FE, FE, FF, FF, FF
@@ -8466,10 +8466,10 @@ $A0:C0AF C2 30       REP #$30
 ; Assumes -FFh <= x,y <= FFh
 
 ; Determines the result octant from the signs of the parameter co-ordinates,
-; then approximates the inverse tangent within the octant as:
+; then approximates the inverse tangent within the octant by linear interpolation:
 ;     100h/(2 pi) arctan(z) ~= 32 z
-; Which is approximating the taylor series around zero up to the second order:
-;     100h/(2 pi) arctan(z) ~= 40.7 z
+; Accurate at the octant boundaries
+; Least accurate result is at z = sqrt(4/pi - 1) ~= 23/44, where the computed angle is 2 less than the actual angle
 $A0:C0B1 DA          PHX
 $A0:C0B2 A2 00 00    LDX #$0000             ; X = 0
 $A0:C0B5 A5 12       LDA $12    [$7E:0012]  ;\

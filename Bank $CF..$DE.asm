@@ -2,15 +2,15 @@
 {
 ; Instrument table
 $CF:8000             dw 00E4, 6C00,
-                        00,E0FF,B8,04,70, 01,E0FF,B8,03,50, 02,E0FF,B8,06,F0, 03,E0FF,B8,07,A0
-                        04,E0FF,B8,07,A0, 05,E0FF,B8,00,40, 06,E0FF,B8,01,10, 07,E0FF,B8,00,30
-                        08,E0FF,B8,02,90, 09,E0FF,B8,01,90, 0A,F4FF,B8,04,90, 0B,E0FF,B8,04,90
-                        0C,E0FF,B8,06,F0, 0D,E0FF,B8,05,70, 0E,E0FF,B8,04,D0, 0F,E0FF,B8,04,30
-                        10,E0FF,B8,01,00, 11,F2FF,B8,03,90, 12,E4FF,B8,03,90, 13,E0FF,B8,04,A0
-                        14,E0FF,B8,03,B0, 15,E0FF,B8,00,40, 16,E0FF,B8,04,C0, 17,F2FF,B8,13,F0
-                        18,E0FF,B8,13,F0, 19,F2FF,B8,03,00, 1A,E0FF,B8,03,00, 1B,F18C,B8,06,B0
-                        1C,E0FF,B8,06,B0, 1D,F2FF,B8,01,30, 1E,F3FD,B8,01,30, 1F,E0FF,B8,01,30
-                        20,F2FF,B8,07,90, 21,F2FF,B8,07,90, 22,F2FF,B8,07,90, 23,F2FF,B8,07,90
+                        00,E0FF,B8,04,70, 01,E0FF,B8,03,50, 02,E0FF,B8,06,F0, 03,E0FF,B8,07,A0,
+                        04,E0FF,B8,07,A0, 05,E0FF,B8,00,40, 06,E0FF,B8,01,10, 07,E0FF,B8,00,30,
+                        08,E0FF,B8,02,90, 09,E0FF,B8,01,90, 0A,F4FF,B8,04,90, 0B,E0FF,B8,04,90,
+                        0C,E0FF,B8,06,F0, 0D,E0FF,B8,05,70, 0E,E0FF,B8,04,D0, 0F,E0FF,B8,04,30,
+                        10,E0FF,B8,01,00, 11,F2FF,B8,03,90, 12,E4FF,B8,03,90, 13,E0FF,B8,04,A0,
+                        14,E0FF,B8,03,B0, 15,E0FF,B8,00,40, 16,E0FF,B8,04,C0, 17,F2FF,B8,13,F0,
+                        18,E0FF,B8,13,F0, 19,F2FF,B8,03,00, 1A,E0FF,B8,03,00, 1B,F18C,B8,06,B0,
+                        1C,E0FF,B8,06,B0, 1D,F2FF,B8,01,30, 1E,F3FD,B8,01,30, 1F,E0FF,B8,01,30,
+                        20,F2FF,B8,07,90, 21,F2FF,B8,07,90, 22,F2FF,B8,07,90, 23,F2FF,B8,07,90,
                         24,F2FF,B8,07,90, 25,E0FF,B8,07,90
 
 ; Note length table
@@ -26,7 +26,13 @@ $CF:8104             dx 41E2, 1500, 20,CD,CF,BD,E8,00,5D,AF,C8,E0,D0,FB,CD,00,E8
 $CF:C2EA             dw 0C93, 5820
 
 ; Tracker pointers
-$CF:C2EE/$5820       dw 530E, 546E, 5569, 5697, 582E, 5D9F, 60B9
+$CF:C2EE/$5820       dw 530E, ; 0: Samus fanfare
+                        546E, ; 1: Item fanfare
+                        5569, ; 2: Elevator
+                        5697, ; 3: Pre-statue hall
+                        582E, ; 4: Unused. Song 0. Clone of title sequence song 0
+                        5D9F, ; 5: Unused. Song 1. Clone of title sequence song 1
+                        60B9  ; 6: Unused. Song 2. Variation of song 0
 
 ; Tracker 4 commands
 $CF:C2FC/$582E       dw 583A,
@@ -2369,9 +2375,9 @@ $D1:AD1C/$FFDD       db FF,FF,FF
 
 ; Instrument table
 $D1:AD1F             dw 0054, 6C90,
-                        18,E0FF,B8,13,F0, 19,F2FF,B8,03,00, 1A,E0FF,B8,03,00, 1B,F18C,B8,06,B0
-                        1C,E0FF,B8,06,B0, 1D,F2FF,B8,01,30, 1E,F3FD,B8,01,30, 1F,E0FF,B8,01,30
-                        20,F2FF,B8,07,90, 21,F2FF,B8,07,90, 22,F2FF,B8,07,90, 23,F2FF,B8,07,90
+                        18,E0FF,B8,13,F0, 19,F2FF,B8,03,00, 1A,E0FF,B8,03,00, 1B,F18C,B8,06,B0,
+                        1C,E0FF,B8,06,B0, 1D,F2FF,B8,01,30, 1E,F3FD,B8,01,30, 1F,E0FF,B8,01,30,
+                        20,F2FF,B8,07,90, 21,F2FF,B8,07,90, 22,F2FF,B8,07,90, 23,F2FF,B8,07,90,
                         24,F2FF,B8,07,90, 25,E0FF,B8,07,90
 
 ; Note length table
@@ -2387,9 +2393,9 @@ $D1:AD93             dw 088F, 5828
 $D1:AD97/$5828       dw 582C, 5D9D
 
 ; Tracker 0 commands
-$D1:AD9B/$582C       dw 5838,
-                        5858
-$D1:AD9F/$5830       dw 5848,
+$D1:AD9B/$582C       dw 5838, ; Intro
+                        5858  ; Slide transition
+$D1:AD9F/$5830       dw 5848, ; Main
                         00FF,5830,
                         0000
 
@@ -5272,9 +5278,9 @@ $D2:D388/$FF8C       db FF,FF,FF,FF
 
 ; Instrument table
 $D2:D38C             dw 005A, 6C90,
-                        18,E0FF,B8,03,20, 19,F18F,B8,04,00, 1A,F2FF,B8,05,00, 1B,E0F8,B8,05,00
-                        1C,F2FF,B8,04,B0, 1D,E0FF,B8,04,B0, 1E,E0FF,B8,00,C0, 1F,E0FF,B8,00,D0
-                        20,F2FF,B8,00,70, 21,F2FF,B8,00,70, 22,F2FF,B8,00,70, 23,F2FF,B8,00,70
+                        18,E0FF,B8,03,20, 19,F18F,B8,04,00, 1A,F2FF,B8,05,00, 1B,E0F8,B8,05,00,
+                        1C,F2FF,B8,04,B0, 1D,E0FF,B8,04,B0, 1E,E0FF,B8,00,C0, 1F,E0FF,B8,00,D0,
+                        20,F2FF,B8,00,70, 21,F2FF,B8,00,70, 22,F2FF,B8,00,70, 23,F2FF,B8,00,70,
                         24,F2FF,B8,00,70, 25,F2FF,B8,00,70, 26,E0FF,B8,00,70
 
 ; Note length table
@@ -6487,9 +6493,9 @@ $D3:82EA/$DE02       db FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF
 
 ; Instrument table
 $D3:82F8             dw 0054, 6C90,
-                        18,E0FF,B8,02,C0, 19,E0F8,B8,05,00, 1A,E0FF,B8,03,20, 1B,F2FF,B8,00,70
-                        1C,F2FF,B8,00,70, 1D,F2FF,B8,00,70, 1E,F2FF,B8,00,70, 1F,F2FF,B8,00,70
-                        20,F2FF,B8,00,70, 21,F2FF,B8,00,70, 22,F2FF,B8,00,70, 23,F2FF,B8,00,70
+                        18,E0FF,B8,02,C0, 19,E0F8,B8,05,00, 1A,E0FF,B8,03,20, 1B,F2FF,B8,00,70,
+                        1C,F2FF,B8,00,70, 1D,F2FF,B8,00,70, 1E,F2FF,B8,00,70, 1F,F2FF,B8,00,70,
+                        20,F2FF,B8,00,70, 21,F2FF,B8,00,70, 22,F2FF,B8,00,70, 23,F2FF,B8,00,70,
                         24,F2FF,B8,00,70, 25,E0FF,B8,00,70
 
 ; Note length table
@@ -9603,9 +9609,9 @@ $D3:DDE8/$FF7A       db FF,FF,FF,FF,FF,FF
 
 ; Instrument table
 $D3:DDEE             dw 0054, 6C90,
-                        18,E0FF,B8,02,50, 19,F4FF,B8,06,F0, 1A,E0FF,B8,05,C0, 1B,E0FF,B8,04,70
-                        1C,E0FF,B8,01,B0, 1D,E0FF,B8,02,F0, 1E,ED8F,B8,0E,F0, 1F,E0FF,B8,02,20
-                        20,F283,B8,01,D0, 21,F2FF,B8,01,D0, 22,E0FF,B8,01,D0, 23,E0FF,B8,02,20
+                        18,E0FF,B8,02,50, 19,F4FF,B8,06,F0, 1A,E0FF,B8,05,C0, 1B,E0FF,B8,04,70,
+                        1C,E0FF,B8,01,B0, 1D,E0FF,B8,02,F0, 1E,ED8F,B8,0E,F0, 1F,E0FF,B8,02,20,
+                        20,F283,B8,01,D0, 21,F2FF,B8,01,D0, 22,E0FF,B8,01,D0, 23,E0FF,B8,02,20,
                         24,F2FF,B8,02,20, 25,E0FF,B8,02,20
 
 ; Note length table
@@ -11471,9 +11477,9 @@ $D4:B30F/$FFCB       db FF,FF,FF,FF,FF
 
 ; Instrument table
 $D4:B314             dw 0054, 6C90,
-                        18,E0FF,B8,03,20, 19,EB86,B8,04,90, 1A,E0FF,B8,04,90, 1B,F2FF,B8,01,B0
-                        1C,F28F,B8,01,B0, 1D,E0FF,B8,01,B0, 1E,E0FF,B8,02,20, 1F,F2FF,B8,04,B0
-                        20,E0FF,B8,04,B0, 21,F2FF,B8,02,00, 22,E0FF,B8,02,00, 23,F2FF,B8,04,00
+                        18,E0FF,B8,03,20, 19,EB86,B8,04,90, 1A,E0FF,B8,04,90, 1B,F2FF,B8,01,B0,
+                        1C,F28F,B8,01,B0, 1D,E0FF,B8,01,B0, 1E,E0FF,B8,02,20, 1F,F2FF,B8,04,B0,
+                        20,E0FF,B8,04,B0, 21,F2FF,B8,02,00, 22,E0FF,B8,02,00, 23,F2FF,B8,04,00,
                         24,F2FF,B8,04,00, 25,E0FF,B8,04,00
 
 ; Note length table
@@ -12409,9 +12415,9 @@ $D4:F0F4/$ED56       db FF,FF,FF,FF,FF,FF,FF,FF,FF,FF
 
 ; Instrument table
 $D4:F0FE             dw 005A, 6C90,
-                        18,F2FF,B8,04,B0, 19,F283,B8,04,B0, 1A,E0FF,B8,04,B0, 1B,F2FF,B8,04,90
-                        1C,F2FF,B8,04,90, 1D,E0FF,B8,04,90, 1E,E0FF,B8,03,20, 1F,F2FF,B8,03,40
-                        20,F2FF,B8,03,40, 21,F2FF,B8,03,40, 22,E0FF,B8,03,40, 23,F2FF,B8,04,E0
+                        18,F2FF,B8,04,B0, 19,F283,B8,04,B0, 1A,E0FF,B8,04,B0, 1B,F2FF,B8,04,90,
+                        1C,F2FF,B8,04,90, 1D,E0FF,B8,04,90, 1E,E0FF,B8,03,20, 1F,F2FF,B8,03,40,
+                        20,F2FF,B8,03,40, 21,F2FF,B8,03,40, 22,E0FF,B8,03,40, 23,F2FF,B8,04,E0,
                         24,F2FF,B8,04,E0, 25,E0FF,B8,04,E0, 26,E0FF,B8,00,70
 
 ; Note length table
@@ -12971,9 +12977,9 @@ $D5:BCD4/$FD82       db FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF
 
 ; Instrument table
 $D5:BCE2             dw 005A, 6C90,
-                        18,E0FF,B8,05,70, 19,E0FF,B8,04,80, 1A,F2FF,B8,02,A0, 1B,EB8F,B8,02,A0
-                        1C,EB8F,B8,02,A0, 1D,E0FF,B8,02,A0, 1E,F2FF,B8,04,B0, 1F,EB84,B8,04,B0
-                        20,E0FF,B8,04,B0, 21,E0FF,B8,02,E0, 22,E0FF,B8,03,40, 23,F2FF,B8,04,E0
+                        18,E0FF,B8,05,70, 19,E0FF,B8,04,80, 1A,F2FF,B8,02,A0, 1B,EB8F,B8,02,A0,
+                        1C,EB8F,B8,02,A0, 1D,E0FF,B8,02,A0, 1E,F2FF,B8,04,B0, 1F,EB84,B8,04,B0,
+                        20,E0FF,B8,04,B0, 21,E0FF,B8,02,E0, 22,E0FF,B8,03,40, 23,F2FF,B8,04,E0,
                         24,F2FF,B8,04,E0, 25,E0FF,B8,04,E0, 26,E0FF,B8,00,70
 
 ; Note length table
@@ -15121,9 +15127,9 @@ $D6:8BFA/$F884       db FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF
 
 ; Instrument table
 $D6:8C06             dw 005A, 6C90,
-                        18,F2FF,B8,04,F0, 19,E0FF,B8,04,F0, 1A,E0FF,B8,05,70, 1B,EEFF,B8,03,F0
-                        1C,E0FF,B8,05,70, 1D,F2FF,B8,08,F0, 1E,ED8F,B8,08,F0, 1F,E0FF,B8,01,B0
-                        20,F2FF,B8,07,A0, 21,F2FF,B8,07,A0, 22,F2FF,B8,07,A0, 23,F2FF,B8,07,A0
+                        18,F2FF,B8,04,F0, 19,E0FF,B8,04,F0, 1A,E0FF,B8,05,70, 1B,EEFF,B8,03,F0,
+                        1C,E0FF,B8,05,70, 1D,F2FF,B8,08,F0, 1E,ED8F,B8,08,F0, 1F,E0FF,B8,01,B0,
+                        20,F2FF,B8,07,A0, 21,F2FF,B8,07,A0, 22,F2FF,B8,07,A0, 23,F2FF,B8,07,A0,
                         24,E0FF,B8,07,A0, 25,F2FF,B8,00,70, 26,E0FF,B8,00,70
 
 ; Note length table
@@ -17304,9 +17310,9 @@ $D6:E3AB/$FFC2       db FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF
 
 ; Instrument table
 $D6:E3B9             dw 005A, 6C90,
-                        18,E0FF,B8,00,80, 19,F2FF,B8,03,80, 1A,E0FF,B8,03,80, 1B,E0FF,B8,01,10
-                        1C,F2FF,B8,06,90, 1D,F2FF,B8,06,90, 1E,F2FF,B8,06,90, 1F,F2FF,B8,06,90
-                        20,F2FF,B8,06,90, 21,F2FF,B8,06,90, 22,E0FF,B8,06,90, 23,E0FF,B8,03,E0
+                        18,E0FF,B8,00,80, 19,F2FF,B8,03,80, 1A,E0FF,B8,03,80, 1B,E0FF,B8,01,10,
+                        1C,F2FF,B8,06,90, 1D,F2FF,B8,06,90, 1E,F2FF,B8,06,90, 1F,F2FF,B8,06,90,
+                        20,F2FF,B8,06,90, 21,F2FF,B8,06,90, 22,E0FF,B8,06,90, 23,E0FF,B8,03,E0,
                         24,E0FF,B8,07,A0, 25,E0FF,B8,04,40, 26,E0FF,B8,00,70
 
 ; Note length table
@@ -19585,9 +19591,9 @@ $D7:BAC7/$FFF8       db FF,FF,FF,FF,FF,FF,FF,FF
 
 ; Instrument table
 $D7:BACF             dw 0054, 6C90,
-                        18,E0FF,B8,0B,F0, 19,E0FF,B8,05,90, 1A,E0FF,B8,03,20, 1B,F2FF,B8,07,A0
-                        1C,F2FF,B8,07,A0, 1D,F2FF,B8,07,A0, 1E,F2FF,B8,07,A0, 1F,F2FF,B8,07,A0
-                        20,F2FF,B8,07,A0, 21,F2FF,B8,07,A0, 22,F2FF,B8,07,A0, 23,E0FF,B8,07,A0
+                        18,E0FF,B8,0B,F0, 19,E0FF,B8,05,90, 1A,E0FF,B8,03,20, 1B,F2FF,B8,07,A0,
+                        1C,F2FF,B8,07,A0, 1D,F2FF,B8,07,A0, 1E,F2FF,B8,07,A0, 1F,F2FF,B8,07,A0,
+                        20,F2FF,B8,07,A0, 21,F2FF,B8,07,A0, 22,F2FF,B8,07,A0, 23,E0FF,B8,07,A0,
                         24,E0FF,B8,02,D0, 25,E0FF,B8,06,00
 
 ; Note length table
@@ -20334,9 +20340,9 @@ $D8:8A31/$FF8C       db FF,FF,FF,FF
 
 ; Instrument table
 $D8:8A35             dw 0054, 6C90,
-                        18,E0FF,B8,07,A0, 19,ED8F,B8,08,F0, 1A,F3FD,B8,05,F0, 1B,E0FF,B8,05,F0
-                        1C,E0FF,B8,03,30, 1D,E0FF,B8,06,F0, 1E,E0FF,B8,00,80, 1F,F2FF,B8,06,90
-                        20,F2FF,B8,06,90, 21,F2FF,B8,06,90, 22,F2FF,B8,06,90, 23,F2FF,B8,06,90
+                        18,E0FF,B8,07,A0, 19,ED8F,B8,08,F0, 1A,F3FD,B8,05,F0, 1B,E0FF,B8,05,F0,
+                        1C,E0FF,B8,03,30, 1D,E0FF,B8,06,F0, 1E,E0FF,B8,00,80, 1F,F2FF,B8,06,90,
+                        20,F2FF,B8,06,90, 21,F2FF,B8,06,90, 22,F2FF,B8,06,90, 23,F2FF,B8,06,90,
                         24,E0FF,B8,06,90, 25,E0FF,B8,02,70
 
 ; Note length table
@@ -23298,9 +23304,9 @@ $D8:E4CA/$FFE6       db FF,FF,FF,FF,FF,FF,FF,FF,FF,FF
 
 ; Instrument table
 $D8:E4D4             dw 005A, 6C90,
-                        18,E0FF,B8,0B,F0, 19,E0FF,B8,07,A0, 1A,E0FF,B8,04,A0, 1B,F2FF,B8,08,F0
-                        1C,ED8F,B8,08,F0, 1D,F2FF,B8,05,F0, 1E,F2FF,B8,05,F0, 1F,F2FF,B8,05,F0
-                        20,F2FF,B8,05,F0, 21,F2FF,B8,05,F0, 22,F2FF,B8,05,F0, 23,F2FF,B8,05,F0
+                        18,E0FF,B8,0B,F0, 19,E0FF,B8,07,A0, 1A,E0FF,B8,04,A0, 1B,F2FF,B8,08,F0,
+                        1C,ED8F,B8,08,F0, 1D,F2FF,B8,05,F0, 1E,F2FF,B8,05,F0, 1F,F2FF,B8,05,F0,
+                        20,F2FF,B8,05,F0, 21,F2FF,B8,05,F0, 22,F2FF,B8,05,F0, 23,F2FF,B8,05,F0,
                         24,F2FF,B8,05,F0, 25,E0FF,B8,05,F0, 26,E0FF,B8,02,00
 
 ; Note length table
@@ -24328,9 +24334,9 @@ $D9:B243/$FC86       db FF,FF,FF,FF,FF,FF,FF,FF,FF,FF
 
 ; Instrument table
 $D9:B24D             dw 005A, 6C90,
-                        18,E0FF,B8,07,20, 19,E0FF,B8,07,A0, 1A,E0FF,B8,01,10, 1B,F2FF,B8,07,A0
-                        1C,F2FF,B8,07,A0, 1D,F2FF,B8,07,A0, 1E,F2FF,B8,07,A0, 1F,F2FF,B8,07,A0
-                        20,F2FF,B8,07,A0, 21,F2FF,B8,07,A0, 22,F2FF,B8,07,A0, 23,F2FF,B8,07,A0
+                        18,E0FF,B8,07,20, 19,E0FF,B8,07,A0, 1A,E0FF,B8,01,10, 1B,F2FF,B8,07,A0,
+                        1C,F2FF,B8,07,A0, 1D,F2FF,B8,07,A0, 1E,F2FF,B8,07,A0, 1F,F2FF,B8,07,A0,
+                        20,F2FF,B8,07,A0, 21,F2FF,B8,07,A0, 22,F2FF,B8,07,A0, 23,F2FF,B8,07,A0,
                         24,E0FF,B8,07,A0, 25,E0FF,B8,06,30, 26,E0FF,B8,00,70
 
 ; Note length table
@@ -25101,9 +25107,9 @@ $D9:EF27/$ED7A       db FF,FF,FF,FF,FF,FF
 
 ; Instrument table
 $D9:EF2D             dw 005A, 6C90,
-                        18,E0FF,B8,00,70, 19,E0FF,B8,03,90, 1A,F2FF,B8,00,70, 1B,F2FF,B8,00,70
-                        1C,F2FF,B8,00,70, 1D,F2FF,B8,00,70, 1E,F2FF,B8,00,70, 1F,F2FF,B8,00,70
-                        20,F2FF,B8,00,70, 21,F2FF,B8,00,70, 22,F2FF,B8,00,70, 23,F2FF,B8,00,70
+                        18,E0FF,B8,00,70, 19,E0FF,B8,03,90, 1A,F2FF,B8,00,70, 1B,F2FF,B8,00,70,
+                        1C,F2FF,B8,00,70, 1D,F2FF,B8,00,70, 1E,F2FF,B8,00,70, 1F,F2FF,B8,00,70,
+                        20,F2FF,B8,00,70, 21,F2FF,B8,00,70, 22,F2FF,B8,00,70, 23,F2FF,B8,00,70,
                         24,F2FF,B8,00,70, 25,F2FF,B8,00,70, 26,E0FF,B8,00,70
 
 ; Note length table
@@ -26412,9 +26418,9 @@ $DA:A2CB/$E1BC       db FF,FF,FF,FF
 
 ; Instrument table
 $DA:A2CF             dw 005A, 6C90,
-                        18,E0FF,B8,01,30, 19,E0FF,B8,00,F0, 1A,E0FF,B8,03,20, 1B,E0FF,B8,06,90
-                        1C,E0FF,B8,07,A0, 1D,F2FF,B8,00,70, 1E,F2FF,B8,00,70, 1F,F2FF,B8,00,70
-                        20,F2FF,B8,00,70, 21,F2FF,B8,00,70, 22,F2FF,B8,00,70, 23,F2FF,B8,00,70
+                        18,E0FF,B8,01,30, 19,E0FF,B8,00,F0, 1A,E0FF,B8,03,20, 1B,E0FF,B8,06,90,
+                        1C,E0FF,B8,07,A0, 1D,F2FF,B8,00,70, 1E,F2FF,B8,00,70, 1F,F2FF,B8,00,70,
+                        20,F2FF,B8,00,70, 21,F2FF,B8,00,70, 22,F2FF,B8,00,70, 23,F2FF,B8,00,70,
                         24,F2FF,B8,00,70, 25,F2FF,B8,00,70, 26,E0FF,B8,00,70
 
 ; Note length table
@@ -29776,9 +29782,9 @@ $DA:D1E0/$D05E       db FF,FF
 
 ; Instrument table
 $DA:D1E2             dw 005A, 6C90,
-                        18,E0FF,B8,06,00, 19,E0FF,B8,04,50, 1A,F2FF,B8,00,70, 1B,F2FF,B8,00,70
-                        1C,F2FF,B8,00,70, 1D,F2FF,B8,00,70, 1E,F2FF,B8,00,70, 1F,F2FF,B8,00,70
-                        20,F2FF,B8,00,70, 21,F2FF,B8,00,70, 22,F2FF,B8,00,70, 23,F2FF,B8,00,70
+                        18,E0FF,B8,06,00, 19,E0FF,B8,04,50, 1A,F2FF,B8,00,70, 1B,F2FF,B8,00,70,
+                        1C,F2FF,B8,00,70, 1D,F2FF,B8,00,70, 1E,F2FF,B8,00,70, 1F,F2FF,B8,00,70,
+                        20,F2FF,B8,00,70, 21,F2FF,B8,00,70, 22,F2FF,B8,00,70, 23,F2FF,B8,00,70,
                         24,F2FF,B8,00,70, 25,F2FF,B8,00,70, 26,E0FF,B8,00,70
 
 ; Note length table
@@ -29798,7 +29804,7 @@ $DA:D262/$582A       dw 583E,
                         0000
 
 ; Tracker 0 track pointers
-$DA:D266/$582E       dw 584E, 588E, 58C2, 58F8, 5929, 5965, 599A, 59CF
+$DA:D266/$582E       dw 584E, 588E, 58C2, 58F8, 5929, 5965, 599A, 59CF ; Unused
 $DA:D276/$583E       dw 5A03, 5A4A, 5A8A, 5ACC, 5B0B, 5B55, 5B8F, 5BC7
 
 ; Tracker 0, track set $582E, track 0 commands
@@ -30673,9 +30679,9 @@ $DB:9BD7/$FA6A       db FF,FF,FF,FF,FF,FF
 
 ; Instrument table
 $DB:9BDD             dw 0054, 6C90,
-                        18,F2FF,B8,06,F0, 19,E0FF,B8,06,F0, 1A,F2FF,B8,03,30, 1B,E0FF,B8,03,30
-                        1C,F2FF,B8,03,20, 1D,F2FF,B8,03,20, 1E,F2FF,B8,03,20, 1F,E0FF,B8,03,20
-                        20,F2FF,B8,08,F0, 21,ED8F,B8,08,F0, 22,E0FF,B8,07,A0, 23,F2FF,B8,00,E0
+                        18,F2FF,B8,06,F0, 19,E0FF,B8,06,F0, 1A,F2FF,B8,03,30, 1B,E0FF,B8,03,30,
+                        1C,F2FF,B8,03,20, 1D,F2FF,B8,03,20, 1E,F2FF,B8,03,20, 1F,E0FF,B8,03,20,
+                        20,F2FF,B8,08,F0, 21,ED8F,B8,08,F0, 22,E0FF,B8,07,A0, 23,F2FF,B8,00,E0,
                         24,E0FF,B8,00,E0, 25,E0FF,B8,07,90
 
 ; Note length table
@@ -32211,9 +32217,9 @@ $DB:DDD2/$EEA3       db FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF,FF
 
 ; Instrument table
 $DB:DDDF             dw 005A, 6C90,
-                        18,F2FF,B8,07,A0, 19,F2FF,B8,07,A0, 1A,F2FF,B8,07,A0, 1B,F2FF,B8,07,A0
-                        1C,F2FF,B8,07,A0, 1D,F2FF,B8,07,A0, 1E,F2FF,B8,07,A0, 1F,F2FF,B8,07,A0
-                        20,F2FF,B8,07,A0, 21,F2FF,B8,07,A0, 22,F2FF,B8,07,A0, 23,E0FF,B8,07,A0
+                        18,F2FF,B8,07,A0, 19,F2FF,B8,07,A0, 1A,F2FF,B8,07,A0, 1B,F2FF,B8,07,A0,
+                        1C,F2FF,B8,07,A0, 1D,F2FF,B8,07,A0, 1E,F2FF,B8,07,A0, 1F,F2FF,B8,07,A0,
+                        20,F2FF,B8,07,A0, 21,F2FF,B8,07,A0, 22,F2FF,B8,07,A0, 23,E0FF,B8,07,A0,
                         24,E0FF,B8,07,A0, 25,E0FF,B8,02,90, 26,E0FF,B8,01,90
 
 ; Note length table
@@ -32447,8 +32453,8 @@ $DC:9CCE/$F25D       db FF,FF,FF
 
 ; Instrument table
 $DC:9CD1             dw 003C, 6C90,
-                        18,F4FF,B8,06,F0, 19,E0FF,B8,06,F0, 1A,E0FF,B8,01,B0, 1B,E0FF,B8,03,30
-                        1C,EEFF,B8,03,F0, 1D,F2FF,B8,02,A0, 1E,E0FF,B8,02,A0, 1F,E0FF,B8,00,E0
+                        18,F4FF,B8,06,F0, 19,E0FF,B8,06,F0, 1A,E0FF,B8,01,B0, 1B,E0FF,B8,03,30,
+                        1C,EEFF,B8,03,F0, 1D,F2FF,B8,02,A0, 1E,E0FF,B8,02,A0, 1F,E0FF,B8,00,E0,
                         20,ED8F,B8,08,F0, 21,E0FF,B8,04,80
 
 ; Note length table
@@ -36120,9 +36126,9 @@ $DD:FC01/$FFCB       db FF,FF,FF,FF,FF
 
 ; Instrument table
 $DD:FC06             dw 004E, 6C90,
-                        18,E0FF,B8,0B,F0, 19,E0FF,B8,07,A0, 1A,E0FF,B8,04,A0, 1B,F2FF,B8,08,F0
-                        1C,ED8F,B8,08,F0, 1D,F2FF,B8,07,90, 1E,F2FF,B8,07,90, 1F,F2FF,B8,07,90
-                        20,F2FF,B8,07,90, 21,F2FF,B8,07,90, 22,E0FF,B8,07,90, 23,F2FF,B8,07,A0
+                        18,E0FF,B8,0B,F0, 19,E0FF,B8,07,A0, 1A,E0FF,B8,04,A0, 1B,F2FF,B8,08,F0,
+                        1C,ED8F,B8,08,F0, 1D,F2FF,B8,07,90, 1E,F2FF,B8,07,90, 1F,F2FF,B8,07,90,
+                        20,F2FF,B8,07,90, 21,F2FF,B8,07,90, 22,E0FF,B8,07,90, 23,F2FF,B8,07,A0,
                         24,E0FF,B8,07,A0
 
 ; Note length table
@@ -37163,9 +37169,9 @@ $DE:C151/$F45E       db FF,FF
 
 ; Instrument table
 $DE:C153             dw 0054, 6C90,
-                        18,E0FF,B8,02,C0, 19,E0F8,B8,05,00, 1A,E0FF,B8,03,20, 1B,F2FF,B8,02,D0
-                        1C,F2FF,B8,02,D0, 1D,F2FF,B8,02,D0, 1E,F2FF,B8,02,D0, 1F,F2FF,B8,02,D0
-                        20,F2FF,B8,02,D0, 21,F2FF,B8,02,D0, 22,F2FF,B8,02,D0, 23,F2FF,B8,02,D0
+                        18,E0FF,B8,02,C0, 19,E0F8,B8,05,00, 1A,E0FF,B8,03,20, 1B,F2FF,B8,02,D0,
+                        1C,F2FF,B8,02,D0, 1D,F2FF,B8,02,D0, 1E,F2FF,B8,02,D0, 1F,F2FF,B8,02,D0,
+                        20,F2FF,B8,02,D0, 21,F2FF,B8,02,D0, 22,F2FF,B8,02,D0, 23,F2FF,B8,02,D0,
                         24,E0FF,B8,02,D0, 25,E0FF,B8,06,00
 
 ; Note length table

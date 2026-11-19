@@ -466,13 +466,13 @@ $A5:8A53 AE 54 0E    LDX $0E54  [$7E:0E54]
 $A5:8A56 AF 00 78 7E LDA $7E7800[$7E:7800]  ;\
 $A5:8A5A 30 0A       BMI $0A    [$8A66]     ;} If [Draygon left side reset X position] >= 0: (this condition is always false... and the code of the two branches is equivalent anyway)
 $A5:8A5C AD 7A 0F    LDA $0F7A  [$7E:0F7A]  ;\
-$A5:8A5F 38          SEC                    ;} $2C = |[Samus X position] - [Draygon left side reset X position]| (X distance to Samus)
+$A5:8A5F 38          SEC                    ;} $2C = |[Draygon X position] - [Draygon left side reset X position]| (X distance to left side)
 $A5:8A60 EF 00 78 7E SBC $7E7800[$7E:7800]  ;/
 $A5:8A64 80 08       BRA $08    [$8A6E]
 
 $A5:8A66 49 FF FF    EOR #$FFFF             ;\ Else ([Draygon left side reset X position] < 0):
 $A5:8A69 1A          INC A                  ;|
-$A5:8A6A 18          CLC                    ;} $2C = |[Samus X position] - [Draygon left side reset X position]| (X distance to Samus)
+$A5:8A6A 18          CLC                    ;} $2C = |[Draygon X position] - [Draygon left side reset X position]| (X distance to left side)
 $A5:8A6B 6D 7A 0F    ADC $0F7A  [$7E:0F7A]  ;/
 
 $A5:8A6E 85 2C       STA $2C    [$7E:002C]
@@ -484,7 +484,7 @@ $A5:8A77 85 2E       STA $2E    [$7E:002E]  ;/
 $A5:8A79 64 30       STZ $30    [$7E:0030]  ;\
 $A5:8A7B 22 61 B7 A0 JSL $A0B761[$A0:B761]  ;|
 $A5:8A7F A5 2C       LDA $2C    [$7E:002C]  ;|
-$A5:8A81 8D AE 0F    STA $0FAE  [$7E:0FAE]  ;} Draygon X speed = (X distance to Samus) / (swoop duration)
+$A5:8A81 8D AE 0F    STA $0FAE  [$7E:0FAE]  ;} Draygon X speed = (X distance to left side) / (swoop duration)
 $A5:8A84 A5 2A       LDA $2A    [$7E:002A]  ;|
 $A5:8A86 8D B0 0F    STA $0FB0  [$7E:0FB0]  ;/
 $A5:8A89 A9 90 8A    LDA #$8A90             ;\

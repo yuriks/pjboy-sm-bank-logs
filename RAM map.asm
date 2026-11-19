@@ -521,11 +521,15 @@ $063D: Music entry. Processed when the music timer is decremented to 0
     7: Song 2
     8: Song 3
     FF00h: SPC engine
+    {
+        Song 0: Unused. Intro. Clone of title sequence
+        Song 1: Unused. Main theme. Clone of title sequence
+        Song 2: Unused. Intro variation
+    }
     FF03h: Title sequence
     {
         Song 0: Intro
         Song 1: Main theme
-        Song 2: Unused intro variation
     }
     FF06h: Empty Crateria
     {
@@ -1820,7 +1824,7 @@ $0A02..0E0B: Samus RAM (according to $91:E018)
         ; Speed boosting / shinesparking / speed echo projectiles
         {
             $0AAE: Speed echoes index (0/2). FFFFh when echoes merge back into Samus
-            $0AB0: Speed echo 0 X position
+            $0AB0: Speed echo 0 X position. 0 = not drawn
             $0AB2: Speed echo 1 X position
             $0AB4: Speed echo 2 X position (speed echo projectiles)
             $0AB6: Speed echo 3 X position (speed echo projectiles)
@@ -4109,7 +4113,7 @@ $7E:F380..F49F: Enemy projectile data. Cleared in enemy initialisation ($A0:8A9E
     $7E:F380..A3: Enemy projectile projectile collision options
     {
         1: Enable buggy dud shot for projectile collision. Usually fails to spawn dud shot graphics (see $A0:99F9), but the sound effect works. Shot instruction list is ignored. Used by fire arc body and Botwoon
-        2: Disable interaction with projectiles. Used by Botwoon's body when in the background
+        2: Disable interaction with projectiles. Used by Botwoon's body when in the background (see $B3:9C90)
     }
     $7E:F3A4..C7: Unused
     $7E:F3C8..EB: Enemy projectile enemy header pointer. Set by pickup / enemy death explosion init. Used by random drop routine ($86:F106)

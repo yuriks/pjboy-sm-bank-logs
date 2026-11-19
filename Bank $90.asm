@@ -1537,7 +1537,7 @@ $90:8846 AD B2 0A    LDA $0AB2  [$7E:0AB2]  ;\
 $90:8849 D0 08       BNE $08    [$8853]     ;} If [speed echo 1 X position] = 0:
 $90:884B AD B0 0A    LDA $0AB0  [$7E:0AB0]  ;\
 $90:884E D0 03       BNE $03    [$8853]     ;} If [speed echo 0 X position] = 0:
-$90:8850 9C AE 0A    STZ $0AAE  [$7E:0AAE]  ; $0AAE = 0
+$90:8850 9C AE 0A    STZ $0AAE  [$7E:0AAE]  ; Speed echoes index = 0
 
 $90:8853 28          PLP
 $90:8854 60          RTS
@@ -5419,7 +5419,7 @@ $90:A4E6 BD 14 A5    LDA $A514,x[$90:A51A]  ;\
 $90:A4E9 29 FF 00    AND #$00FF             ;} If [$A514 + [Samus animation frame]] != 0:
 $90:A4EC F0 07       BEQ $07    [$A4F5]     ;/
 $90:A4EE A9 2F 00    LDA #$002F             ;\
-$90:A4F1 22 49 90 80 JSL $809049[$80:9049]  ;} Queue sound 2Fh, sound library 1, max queued sounds allowed = 6 (underwater space jump)
+$90:A4F1 22 49 90 80 JSL $809049[$80:9049]  ;} Queue sound 2Fh, sound library 1, max queued sounds allowed = 6 (underwater spin jump)
 
 $90:A4F5 AD D0 0C    LDA $0CD0  [$7E:0CD0]  ;\
 $90:A4F8 C9 3C 00    CMP #$003C             ;} If [flare counter] < 3Ch: go to BRANCH_RETURN
@@ -5439,7 +5439,7 @@ $90:A50F 20 40 90    JSR $9040  [$90:9040]  ; Samus spin jumping movement
 $90:A512 28          PLP
 $90:A513 60          RTS
 
-; Samus animation frames on which to play underwater space jump sound effect
+; Samus animation frames on which to play underwater spin jump sound effect
 $90:A514             db 01, 00, 00, 00, 00, 00, 00, 00, 01, 00, 00, 00, 00
 }
 

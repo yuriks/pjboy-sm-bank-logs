@@ -5443,75 +5443,78 @@ $A9:BBFA 8D B6 0F    STA $0FB6  [$7E:0FB6]  ;/
 ;;; $BBFD: Move Samus vertically towards ceiling/floor ;;;
 {
 ;; Parameters:
-;;     A: Y velocity. Units of 1/100h px
+;;     A: Y velocity. Unit 1/100h px/frame
 ;; Returns:
 ;;     Carry: Set if reached ceiling/floor (not in Y position range 30h..BFh), clear otherwise
-$A9:BBFD E2 20       SEP #$20
-$A9:BBFF 18          CLC
-$A9:BC00 6D FD 0A    ADC $0AFD  [$7E:0AFD]
-$A9:BC03 8D FD 0A    STA $0AFD  [$7E:0AFD]
-$A9:BC06 8D 17 0B    STA $0B17  [$7E:0B17]
-$A9:BC09 C2 20       REP #$20
-$A9:BC0B 29 00 FF    AND #$FF00
-$A9:BC0E EB          XBA
-$A9:BC0F 10 03       BPL $03    [$BC14]
-$A9:BC11 09 00 FF    ORA #$FF00
-
-$A9:BC14 6D FA 0A    ADC $0AFA  [$7E:0AFA]
-$A9:BC17 C9 30 00    CMP #$0030
-$A9:BC1A 30 0D       BMI $0D    [$BC29]
-$A9:BC1C C9 C0 00    CMP #$00C0
-$A9:BC1F 10 0D       BPL $0D    [$BC2E]
+$A9:BBFD E2 20       SEP #$20               ;\
+$A9:BBFF 18          CLC                    ;|
+$A9:BC00 6D FD 0A    ADC $0AFD  [$7E:0AFD]  ;|
+$A9:BC03 8D FD 0A    STA $0AFD  [$7E:0AFD]  ;|
+$A9:BC06 8D 17 0B    STA $0B17  [$7E:0B17]  ;|
+$A9:BC09 C2 20       REP #$20               ;} Samus Y position += [A] / 100h
+$A9:BC0B 29 00 FF    AND #$FF00             ;} Samus previous Y position = [Samus Y position]
+$A9:BC0E EB          XBA                    ;|
+$A9:BC0F 10 03       BPL $03    [$BC14]     ;|
+$A9:BC11 09 00 FF    ORA #$FF00             ;|
+                                            ;|
+$A9:BC14 6D FA 0A    ADC $0AFA  [$7E:0AFA]  ;/
+$A9:BC17 C9 30 00    CMP #$0030             ;\
+$A9:BC1A 30 0D       BMI $0D    [$BC29]     ;} If [Samus Y position] < 30h: go to BRANCH_REACHED_CEILING
+$A9:BC1C C9 C0 00    CMP #$00C0             ;\
+$A9:BC1F 10 0D       BPL $0D    [$BC2E]     ;} If [Samus Y position] >= C0h: go to BRANCH_REACHED_FLOOR
 $A9:BC21 8D FA 0A    STA $0AFA  [$7E:0AFA]
 $A9:BC24 8D 14 0B    STA $0B14  [$7E:0B14]
-$A9:BC27 18          CLC
-$A9:BC28 60          RTS
+$A9:BC27 18          CLC                    ;\
+$A9:BC28 60          RTS                    ;} Return carry clear
 
-$A9:BC29 A9 30 00    LDA #$0030
-$A9:BC2C 80 03       BRA $03    [$BC31]
+; BRANCH_REACHED_CEILING
+$A9:BC29 A9 30 00    LDA #$0030             ; Samus previous Y position = Samus Y position = 30.0h
+$A9:BC2C 80 03       BRA $03    [$BC31]     ; Go to BRANCH_MERGE
 
-$A9:BC2E A9 C0 00    LDA #$00C0
+; BRANCH_REACHED_FLOOR
+$A9:BC2E A9 C0 00    LDA #$00C0             ; Samus previous Y position = Samus Y position = C0.0h
 
+; BRANCH_MERGE
 $A9:BC31 8D FA 0A    STA $0AFA  [$7E:0AFA]
 $A9:BC34 8D 14 0B    STA $0B14  [$7E:0B14]
 $A9:BC37 9C FC 0A    STZ $0AFC  [$7E:0AFC]
 $A9:BC3A 9C 16 0B    STZ $0B16  [$7E:0B16]
-$A9:BC3D 38          SEC
-$A9:BC3E 60          RTS
+$A9:BC3D 38          SEC                    ;\
+$A9:BC3E 60          RTS                    ;} Return carry set
 }
 
 
 ;;; $BC3F: Move Samus horizontally towards wall ;;;
 {
 ;; Parameters:
-;;     A: X velocity. Units of 1/100h px
+;;     A: X velocity. Unit 1/100h px/frame
 ;; Returns:
 ;;     Carry: Set if reached wall (X position EBh), clear otherwise
-$A9:BC3F E2 20       SEP #$20
-$A9:BC41 18          CLC
-$A9:BC42 6D F9 0A    ADC $0AF9  [$7E:0AF9]
-$A9:BC45 8D F9 0A    STA $0AF9  [$7E:0AF9]
-$A9:BC48 8D 13 0B    STA $0B13  [$7E:0B13]
-$A9:BC4B C2 20       REP #$20
-$A9:BC4D 29 00 FF    AND #$FF00
-$A9:BC50 EB          XBA
-$A9:BC51 10 03       BPL $03    [$BC56]
-$A9:BC53 09 00 FF    ORA #$FF00
-
-$A9:BC56 6D F6 0A    ADC $0AF6  [$7E:0AF6]
-$A9:BC59 C9 EB 00    CMP #$00EB
-$A9:BC5C 10 07       BPL $07    [$BC65]
+$A9:BC3F E2 20       SEP #$20               ;\
+$A9:BC41 18          CLC                    ;|
+$A9:BC42 6D F9 0A    ADC $0AF9  [$7E:0AF9]  ;|
+$A9:BC45 8D F9 0A    STA $0AF9  [$7E:0AF9]  ;|
+$A9:BC48 8D 13 0B    STA $0B13  [$7E:0B13]  ;|
+$A9:BC4B C2 20       REP #$20               ;} Samus X position += [A] / 100h
+$A9:BC4D 29 00 FF    AND #$FF00             ;} Samus previous X position = [Samus X position]
+$A9:BC50 EB          XBA                    ;|
+$A9:BC51 10 03       BPL $03    [$BC56]     ;|
+$A9:BC53 09 00 FF    ORA #$FF00             ;|
+                                            ;|
+$A9:BC56 6D F6 0A    ADC $0AF6  [$7E:0AF6]  ;/
+$A9:BC59 C9 EB 00    CMP #$00EB             ;\
+$A9:BC5C 10 07       BPL $07    [$BC65]     ;} If [Samus X position] < EBh:
 $A9:BC5E 8D F6 0A    STA $0AF6  [$7E:0AF6]
 $A9:BC61 8D 10 0B    STA $0B10  [$7E:0B10]
-$A9:BC64 60          RTS
+$A9:BC64 60          RTS                    ; Return carry clear (assumes Samus X position is positive)
 
-$A9:BC65 A9 EB 00    LDA #$00EB
-$A9:BC68 8D F6 0A    STA $0AF6  [$7E:0AF6]
-$A9:BC6B 8D 10 0B    STA $0B10  [$7E:0B10]
-$A9:BC6E 9C F8 0A    STZ $0AF8  [$7E:0AF8]
-$A9:BC71 9C 12 0B    STZ $0B12  [$7E:0B12]
-$A9:BC74 38          SEC
-$A9:BC75 60          RTS
+$A9:BC65 A9 EB 00    LDA #$00EB             ;\
+$A9:BC68 8D F6 0A    STA $0AF6  [$7E:0AF6]  ;|
+$A9:BC6B 8D 10 0B    STA $0B10  [$7E:0B10]  ;} Samus previous X position = Samus X position = EB.0h
+$A9:BC6E 9C F8 0A    STZ $0AF8  [$7E:0AF8]  ;|
+$A9:BC71 9C 12 0B    STZ $0B12  [$7E:0B12]  ;/
+$A9:BC74 38          SEC                    ;\
+$A9:BC75 60          RTS                    ;} Return carry set
 }
 
 

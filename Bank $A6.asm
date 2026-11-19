@@ -2828,7 +2828,7 @@ $A6:A4C5 20 D9 D3    JSR $D3D9  [$A6:D3D9]  ; Ridley tail segment active flags =
 $A6:A4C8 A9 01 00    LDA #$0001             ;\
 $A6:A4CB 8F 00 20 7E STA $7E2000[$7E:2000]  ;} Ridley tail function index = 1 (neutral)
 $A6:A4CF A9 54 A3    LDA #$A354             ;\
-$A6:A4D2 8D A8 0F    STA $0FA8  [$7E:0FA8]  ;} Ridley function = $A354
+$A6:A4D2 8D A8 0F    STA $0FA8  [$7E:0FA8]  ;} Ridley function = $A354 (transition to flying)
 $A6:A4D5 60          RTS
 }
 
@@ -2989,7 +2989,7 @@ $A6:A78A 1A          INC A                  ;|
                                             ;|
 $A6:A78B C9 80 00    CMP #$0080             ;|
 $A6:A78E B0 03       BCS $03    [$A793]     ;|
-$A6:A790 A9 80 00    LDA #$0080             ;} Ridley Y velocity = clamp([Ridley Y velocity], -80h, 80h)
+$A6:A790 A9 80 00    LDA #$0080             ;} Ridley Y velocity = max(|[Ridley Y velocity]|, 80h) * sgn([Ridley Y velocity])
                                             ;|
 $A6:A793 2C AC 0F    BIT $0FAC  [$7E:0FAC]  ;|
 $A6:A796 10 04       BPL $04    [$A79C]     ;|
@@ -3037,6 +3037,9 @@ $A6:A7F8 60          RTS
 
 ;;; $A7F9: Ridley function - shoot fireballs - shooting ;;;
 {
+; This routine doesn't clear the carry before the first addition at $A80E,
+; but it is guaranteed to be clear coming into this function,
+; the last carry affecting operation of the only code path reaching this function is $A0:9084
 $A6:A7F9 AD E5 05    LDA $05E5  [$7E:05E5]  ;\
 $A6:A7FC 29 07 00    AND #$0007             ;|
 $A6:A7FF 2C E5 05    BIT $05E5  [$7E:05E5]  ;|
@@ -3046,7 +3049,7 @@ $A6:A807 1A          INC A                  ;|
                                             ;|
 $A6:A808 85 16       STA $16    [$7E:0016]  ;/
 $A6:A80A AF 2E 78 7E LDA $7E782E[$7E:782E]  ;\
-$A6:A80E 65 16       ADC $16    [$7E:0016]  ;} $12 = [fireball base target X position] + [$16] + carry (target X position)
+$A6:A80E 65 16       ADC $16    [$7E:0016]  ;} $12 = [fireball base target X position] + [$16] (target X position)
 $A6:A810 85 12       STA $12    [$7E:0012]  ;/
 $A6:A812 AF 30 78 7E LDA $7E7830[$7E:7830]  ;\
 $A6:A816 65 16       ADC $16    [$7E:0016]  ;} $14 = [fireball base target Y position] + [$16] (target Y position)
@@ -3112,11 +3115,10 @@ $A6:A88C 60          RTS
 
 ;;; $A88D: Ridley function - swoop - setup ;;;
 {
-; Ceres Ridley start swoop
 $A6:A88D A9 A4 A8    LDA #$A8A4             ;\
 $A6:A890 8D A8 0F    STA $0FA8  [$7E:0FA8]  ;} Ridley function = $A8A4
 $A6:A893 A9 0A 00    LDA #$000A             ;\
-$A6:A896 8D B2 0F    STA $0FB2  [$7E:0FB2]  ;} Ridley function timer = Ah
+$A6:A896 8D B2 0F    STA $0FB2  [$7E:0FB2]  ;} Ridley function timer = Ah (never read)
 $A6:A899 A9 00 00    LDA #$0000             ;\
 $A6:A89C 8F 14 78 7E STA $7E7814[$7E:7814]  ;} Ridley swoop angle = 0
 $A6:A8A0 8F 02 20 7E STA $7E2002[$7E:2002]  ; Ridley idle tail whip enable flag = 0
@@ -3125,7 +3127,6 @@ $A6:A8A0 8F 02 20 7E STA $7E2002[$7E:2002]  ; Ridley idle tail whip enable flag 
 
 ;;; $A8A4: Ridley function - swoop - move to position ;;;
 {
-; Ceres Ridley fly towards (C0h, 50h) to swoop
 $A6:A8A4 A2 C0 00    LDX #$00C0             ;\
 $A6:A8A7 A0 50 00    LDY #$0050             ;} $12 = C0h (target X position)
 $A6:A8AA 86 12       STX $12    [$7E:0012]  ;} $14 = 50h (target Y position)
@@ -8661,7 +8662,9 @@ $A6:D61F             db 10, 0F, 0E, 0D, 0C, 0B, 0A, 09, 08, 07, 06, 05, 04, 03, 
 ;     m: Inertia, 10h - [Y]
 
 ; The carry from the comparison at $D63E is being propagated to the add/sub of [$16] later on,
-; which is an off-by-one error if Ridley Y position is negative
+; which is an off-by-one error if Ridley Y position and target Y position have different signs
+; The ADCs/SBCs at $D665/$D694 also have missing CLCs/SECs
+; and will add/subtract an extra 1 if they cause Ridley to start moving forwards
 
 $A6:D62F B9 12 D7    LDA $D712,y[$A6:D712]  ;\
 $A6:D632 29 FF 00    AND #$00FF             ;} $18 = 10h - [Y]
@@ -8743,6 +8746,8 @@ $A6:D6A5 60          RTS
 
 ; The carry from the comparison at $D6AA is being propagated to the add/sub of [$16] later on,
 ; which is fine here as Ridley X position is always positive
+; The ADCs/SBCs at $D6D1/$D700 also have missing CLCs/SECs
+; and will add/subtract an extra 1 if they cause Ridley to start moving forwards
 
 $A6:D6A6 BD 7A 0F    LDA $0F7A,x[$7E:0F7A]  ;\
 $A6:D6A9 38          SEC                    ;|
@@ -10728,7 +10733,7 @@ $A6:E890 A9 B0 00    LDA #$00B0             ;|
 $A6:E893 80 08       BRA $08    [$E89D]     ;} If -15h <= [A] < 40h: $12 = -15h
                                             ;} If -C0h <= [A] < -50h: $12 = -50h
 $A6:E895 C9 EB 00    CMP #$00EB             ;} If -50h <= [A] < -15h: $12 = [A]
-$A6:E898 90 03       BCC $03    [$E89D]     ;}
+$A6:E898 90 03       BCC $03    [$E89D]     ;|
                                             ;|
 $A6:E89A A9 EB 00    LDA #$00EB             ;|
                                             ;|
@@ -10766,7 +10771,7 @@ $A6:E8DC A9 50 00    LDA #$0050             ;|
 $A6:E8DF 80 08       BRA $08    [$E8E9]     ;} If -40h <= [A] < 15h: $12 = 15h
                                             ;} If 50h <= [A] < C0h: $12 = 50h
 $A6:E8E1 C9 15 00    CMP #$0015             ;} If 15h <= [A] < 50h: $12 = [A]
-$A6:E8E4 B0 03       BCS $03    [$E8E9]     ;}
+$A6:E8E4 B0 03       BCS $03    [$E8E9]     ;|
                                             ;|
 $A6:E8E6 A9 15 00    LDA #$0015             ;|
                                             ;|
