@@ -1956,7 +1956,7 @@ $0A02..0E0B: Samus RAM (according to $91:E018)
     $0B3C: Samus running momentum flag. Set when pressed run whilst running, cleared when releasing forward while running or stopped. Checked for speed boost counter processing, checked by snail collision, some other stuff
     $0B3E: Speed boost timer. If [speed boost counter] < 4: reset to 1, number of Samus run cycles before incrementing speed boost counter and playing speed booster sound effect. If [speed boost counter] = 4, reset to 2, AFAIK nothing special happens in this case
     $0B3F: Speed boost counter. 4 = speed boosting
-    $0B40: Flag, Samus' echoes sound is playing.
+    $0B40: Flag. Samus echo sound playing. If set, queues silence if no longer speed boosting ($90:F591)
     $0B42: Samus X extra run speed (due to holding the run button) / shinespark X speed. Set for vertical shinesparks too, but never read
     $0B44: Samus X extra run subspeed / shinespark X subspeed
     $0B46: Samus X base speed (due to general movement). A.k.a. 'momentum' (because it slows down gradually when you let go of forward when running and from grapple swing, but other times it doesn't work this way, like with damage boosting, wall jumping, failing mockball)
