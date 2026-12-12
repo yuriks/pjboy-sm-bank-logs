@@ -4643,6 +4643,13 @@ $A0:A4A0 6B          RTL
 ;     Screw attack:        $A4C2
 ;     Pseudo screw attack: $A4CC
 
+; Enemy vulnerabilities are indexed as follows:
+;     10h: Speed booster
+;     11h: Shinespark
+;     12h: Screw attack
+;     14h: Pseudo screw attack
+;     15h: Unused. Would be used for Samus contact damage index 5
+
 $A0:A4A1 AD 6E 0A    LDA $0A6E  [$7E:0A6E]  ;\
 $A0:A4A4 D0 03       BNE $03    [$A4A9]     ;} If [Samus contact damage index] = normal:
 $A0:A4A6 4C 62 A5    JMP $A562  [$A0:A562]  ; Go to BRANCH_NORMAL_SAMUS
@@ -4660,7 +4667,7 @@ $A0:A4C0 F0 1E       BEQ $1E    [$A4E0]     ;} If [Samus contact damage index] =
 $A0:A4C2 A0 D0 07    LDY #$07D0             ; $16 = 2000 (damage)
 $A0:A4C5 C9 03 00    CMP #$0003             ;\
 $A0:A4C8 F0 16       BEQ $16    [$A4E0]     ;} If [Samus contact damage index] = screw attacking: go to BRANCH_DAMAGE_CALCULATED
-$A0:A4CA E6 14       INC $14    [$7E:0014]  ;
+$A0:A4CA E6 14       INC $14    [$7E:0014]  ; Increment (vulnerabilities index)
 $A0:A4CC A0 C8 00    LDY #$00C8             ; $16 = 200 (damage)
 $A0:A4CF C9 04 00    CMP #$0004             ;\
 $A0:A4D2 D0 09       BNE $09    [$A4DD]     ;} If [Samus contact damage index] = pseudo screw attacking:
@@ -4668,7 +4675,7 @@ $A0:A4D4 A9 04 00    LDA #$0004             ;\
 $A0:A4D7 22 84 F0 90 JSL $90F084[$90:F084]  ;} Run Samus command - end charge beam
 $A0:A4DB 80 03       BRA $03    [$A4E0]     ; Go to BRANCH_DAMAGE_CALCULATED
 
-$A0:A4DD A0 C8 00    LDY #$00C8             ; $16 = 200 <-- a default damage value(!) Never used in vanilla
+$A0:A4DD A0 C8 00    LDY #$00C8             ; $16 = 200 <-- damage value for Samus contact damage index 5 (unused)
 
 ; BRANCH_DAMAGE_CALCULATED
 $A0:A4E0 84 16       STY $16    [$7E:0016]
@@ -4681,7 +4688,7 @@ $A0:A4EF A9 1C EC    LDA #$EC1C             ; A = $EC1C
 
 $A0:A4F2 18          CLC                    ;\
 $A0:A4F3 65 14       ADC $14    [$7E:0014]  ;|
-$A0:A4F5 AA          TAX                    ;} Enemy contact vulnerability = [$B4:0000 + [A] + 10h + [Samus contact damage index] - 1]
+$A0:A4F5 AA          TAX                    ;} Enemy contact vulnerability = [$B4:0000 + [A] + (vulnerabilities index)]
 $A0:A4F6 BF 00 00 B4 LDA $B40000,x[$B4:EF9C];|
 $A0:A4FA 8D 40 0E    STA $0E40  [$7E:0E40]  ;/
 $A0:A4FD 29 7F 00    AND #$007F             ;\
@@ -4916,7 +4923,7 @@ $A0:A6B4 9C 2E 0E    STZ $0E2E  [$7E:0E2E]  ; Clear enemy hit flag
 $A0:A6B7 AE 54 0E    LDX $0E54  [$7E:0E54]
 $A0:A6BA 20 DE A6    JSR $A6DE  [$A0:A6DE]  ; Normal enemy shot AI - no death check, no enemy shot graphic
 $A0:A6BD AD 2E 0E    LDA $0E2E  [$7E:0E2E]  ;\
-$A0:A6C0 F0 18       BEQ $18    [$A6DA]     ;} If enemy hit:
+$A0:A6C0 F0 18       BEQ $18    [$A6DA]     ;} If enemy hit (does not include dud shot or non-damaging freezing shot):
 $A0:A6C2 AE 54 0E    LDX $0E54  [$7E:0E54]
 $A0:A6C5 BD 7A 0F    LDA $0F7A,x[$7E:0F7A]  ;\
 $A0:A6C8 85 12       STA $12    [$7E:0012]  ;|
@@ -4937,10 +4944,34 @@ $A0:A6DD 6B          RTL
 ; Vulnerability format:
 ;     v = f000dddd
 ;     If v = FFh:
-;         Freeze, no damage
+;         Freeze, no damage, affects both uncharged and charged beam
 ;     Else:
 ;         d: Damage multiplier * 2
-;         f: Does not freeze
+;         f: If set, lethal damage from uncharged ice beam does *not* freeze
+
+; Enemy vulnerabilities are indexed as follows:
+;     Beams:
+;         0: Power
+;         1: Wave
+;         2: Ice
+;         3: Ice + wave
+;         4: Spazer
+;         5: Spazer + wave
+;         6: Spazer + ice
+;         7: Spazer + ice + wave
+;         8: Plasma
+;         9: Plasma + wave / shinespark echo
+;         Ah: Plasma + ice
+;         Bh: Plasma + ice + wave
+;
+;     Ch: Missile
+;     Dh: Super missile
+;     Eh: Bomb
+;     Fh: Power bomb
+;     13h: Charged beam (including SBA)
+
+; Contact damage (speed booster, shinespark, (pseudo) screw attack) is handled by enemy touch ($A4A1)
+
 $A0:A6DE 8B          PHB
 $A0:A6DF AD A6 18    LDA $18A6  [$7E:18A6]  ;\
 $A0:A6E2 0A          ASL A                  ;} X = [collided projectile index] * 2

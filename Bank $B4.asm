@@ -6315,10 +6315,10 @@ $B4:EC09             dx E93F, 0050,00B0, 0000, A800,0000, 0001,0000,
 ; Vulnerability format:
 ;     v = f000dddd
 ;     If v = FFh:
-;         Freeze, no damage
+;         Freeze, no damage, affects both uncharged and charged beam
 ;     Else:
 ;         d: Damage multiplier * 2
-;         f: Does not freeze
+;         f: If set, lethal damage from uncharged ice beam does *not* freeze
 
 ;                        _________________________________________________________________ 0: Power
 ;                       |   ______________________________________________________________ 1: Wave
