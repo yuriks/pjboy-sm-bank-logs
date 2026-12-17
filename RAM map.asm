@@ -554,7 +554,7 @@ $063D: Music entry. Processed when the music timer is decremented to 0
     }
     FF1Eh: Tourian
     {
-        Song 0: Tourian
+        Song 0: Main theme
         Song 1: No music
     }
     FF21h: Mother Brain
