@@ -164,7 +164,7 @@ $B2:882E BF 0B 00 B4 LDA $B4000B,x          ;|
 $B2:8832 29 0F 00    AND #$000F             ;|
 $B2:8835 F0 07       BEQ $07    [$883E]     ;/
 $B2:8837 C9 0F 00    CMP #$000F             ;\
-$B2:883A F0 02       BEQ $02    [$883E]     ;} If [$B4:000B + [$14] + (projectile type)] & Fh = 0: go to enemy shot - space pirate - gold ninja space pirate is invincible (freeze???)
+$B2:883A F0 02       BEQ $02    [$883E]     ;} If [$B4:000B + [$14] + (projectile type)] & Fh = Fh: go to enemy shot - space pirate - gold ninja space pirate is invincible (freeze???)
 $B2:883C 80 DB       BRA $DB    [$8819]     ; Go to normal pirate shot
 }
 
