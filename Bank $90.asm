@@ -4122,6 +4122,7 @@ $90:98BB 60          RTS
 
 ;;; $98BC: Make Samus jump ;;;
 {
+; Called for normal jump, spin jump, space jump and spring ball
 $90:98BC 08          PHP
 $90:98BD 8B          PHB
 $90:98BE 4B          PHK                    ;\
