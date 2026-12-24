@@ -3643,9 +3643,9 @@ $90:9551 22 31 A7 80 JSL $80A731[$80:A731]  ; Handle scroll zones - vertical aut
 $90:9555 80 0C       BRA $0C    [$9563]     ; Go to BRANCH_FINISHED_SCROLLING
 
 ; BRANCH_NORMAL_SCROLLING
-$90:9557 20 C0 96    JSR $96C0  [$90:96C0]  ; Calculate the horizontal distance Samus has moved last frame + 1
+$90:9557 20 C0 96    JSR $96C0  [$90:96C0]  ; Calculate camera X speed
 $90:955A 20 A0 95    JSR $95A0  [$90:95A0]  ; Handle horizontal scrolling
-$90:955D 20 FF 96    JSR $96FF  [$90:96FF]  ; Calculate the vertical distance Samus has moved last frame + 1
+$90:955D 20 FF 96    JSR $96FF  [$90:96FF]  ; Calculate camera Y speed
 $90:9560 20 4F 96    JSR $964F  [$90:964F]  ; Handle vertical scrolling
 
 ; BRANCH_FINISHED_SCROLLING
@@ -3832,7 +3832,7 @@ $90:96BF 60          RTS
 ; This check to go to BRANCH_RIGHT doesn't include the subpixel position,
 ; so that branch may be taken even if Samus moved left, so long as she hasn't reached the next pixel
 ; In that case, the ([Samus X position] - [Samus previous X position]) calculation results in a value -1.0 < x < 0.0,
-; and as such, "absolute X distance Samus moved last frame + 1" can be less than 1
+; and as such, camera X speed (formerly "absolute X distance Samus moved last frame + 1") can be less than 1
 ; >_>;
 $90:96C0 08          PHP
 $90:96C1 C2 30       REP #$30
@@ -3868,7 +3868,7 @@ $90:96FE 60          RTS
 }
 
 
-;;; $96FF: Calculate the vertical distance Samus has moved last frame + 1 ;;;
+;;; $96FF: Calculate camera Y speed ;;;
 {
 ; Result can be less than 1.0, see $96C0
 $90:96FF 08          PHP

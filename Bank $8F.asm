@@ -7751,7 +7751,7 @@ $8F:E2B5 60          RTS
 {
 ; Room $D408. Maridia elevatube
 $8F:E2B6 A9 80 00    LDA #$0080             ;\
-$8F:E2B9 8D F6 0A    STA $0AF6  [$7E:0AF6]  ;} Samus X position = 80h
+$8F:E2B9 8D F6 0A    STA $0AF6  [$7E:0AF6]  ;} Samus X position = 80.0h
 $8F:E2BC 9C F8 0A    STZ $0AF8  [$7E:0AF8]  ;/
 $8F:E2BF 64 12       STZ $12    [$7E:0012]  ;\
 $8F:E2C1 64 14       STZ $14    [$7E:0014]  ;|
